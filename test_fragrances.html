@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragrance Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Fragrance Recommendations Test</h1>
+        
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4">Test Options</h2>
+            <form id="testForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                        <select id="genderSelect" name="gender" class="w-full p-2 border rounded">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="unisex">Unisex</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Occasion</label>
+                        <select id="occasionSelect" name="occasion" class="w-full p-2 border rounded">
+                            <option value="">Select Occasion</option>
+                            <option value="casual">Casual</option>
+                            <option value="formal">Formal</option>
+                            <option value="party">Party</option>
+                            <option value="date">Date</option>
+                            <option value="office">Office/Work</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Scent Preference</label>
+                        <select id="scentSelect" name="scent" class="w-full p-2 border rounded">
+                            <option value="">Select Scent</option>
+                            <option value="citrus">Citrus</option>
+                            <option value="floral">Floral</option>
+                            <option value="woody">Woody</option>
+                            <option value="oriental">Oriental</option>
+                            <option value="fresh">Fresh</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-6 rounded">
+                        Generate Recommendations
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div id="loadingIndicator" class="hidden text-center py-8">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+            <p class="mt-2 text-gray-600">Loading recommendations...</p>
+        </div>
+        
+        <div id="resultsContainer" class="hidden">
+            <h2 class="text-2xl font-semibold mb-4">Fragrance Recommendations</h2>
+            <div id="fragranceRecommendations" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+        
+        <div id="errorContainer" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mt-4">
+            <p id="errorMessage"></p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const testForm = document.getElementById('testForm');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const fragranceRecommendations = document.getElementById('fragranceRecommendations');
+            const errorContainer = document.getElementById('errorContainer');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            testForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading indicator
+                loadingIndicator.classList.remove('hidden');
+                resultsContainer.classList.add('hidden');
+                errorContainer.classList.add('hidden');
+                
+                // Get form values
+                const gender = document.getElementById('genderSelect').value;
+                const occasion = document.getElementById('occasionSelect').value;
+                const scent = document.getElementById('scentSelect').value;
+                
+                // Create mock analysis result
+                const mockAnalysis = {
+                    gender: gender,
+                    face_shape: 'oval',
+                    skin_tone: 'medium',
+                    age: 30
+                };
+                
+                // Call the recommendations endpoint
+                fetch('/api/test_fragrances', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        analysis: mockAnalysis,
+                        occasion: occasion,
+                        scent: scent
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Hide loading indicator
+                    loadingIndicator.classList.add('hidden');
+                    
+                    if (data.success) {
+                        // Show results
+                        resultsContainer.classList.remove('hidden');
+                        
+                        // Display fragrance recommendations
+                        fragranceRecommendations.innerHTML = '';
+                        
+                        console.log("Fragrance recommendations:", data.recommendations.fragrances);
+                        
+                        if (!data.recommendations.fragrances || data.recommendations.fragrances.length === 0) {
+                            fragranceRecommendations.innerHTML = '<p class="col-span-full text-center text-gray-500">No fragrance recommendations available</p>';
+                        } else {
+                            data.recommendations.fragrances.forEach(fragrance => {
+                                const card = document.createElement('div');
+                                card.className = 'bg-white rounded-lg shadow-md overflow-hidden';
+                                
+                                card.innerHTML = `
+                                    <div class="p-4">
+                                        <h3 class="text-lg font-medium text-gray-900 mb-2">${fragrance.recommended_fragrance || 'Unnamed Fragrance'}</h3>
+                                        <p class="text-sm text-gray-600 mb-1">
+                                            <span class="font-medium">Occasion:</span> ${capitalizeFirstLetter(fragrance.occasion || 'Not specified')}
+                                        </p>
+                                        <p class="text-sm text-gray-600 mb-1">
+                                            <span class="font-medium">Scent Profile:</span> ${fragrance.scent_profile || fragrance.smell_preference || 'Not specified'}
+                                        </p>
+                                    </div>
+                                `;
+                                
+                                fragranceRecommendations.appendChild(card);
+                            });
+                        }
+                    } else {
+                        // Show error
+                        errorContainer.classList.remove('hidden');
+                        errorMessage.textContent = data.error || 'An error occurred while generating recommendations';
+                    }
+                })
+                .catch(error => {
+                    // Hide loading indicator
+                    loadingIndicator.classList.add('hidden');
+                    
+                    // Show error
+                    errorContainer.classList.remove('hidden');
+                    errorMessage.textContent = 'An error occurred while communicating with the server';
+                    console.error('Error:', error);
+                });
+            });
+            
+            // Helper function to capitalize first letter
+            function capitalizeFirstLetter(string) {
+                if (!string) return '';
+                return string.charAt(0).toUpperCase() + string.slice(1);
+            }
+        });
+    </script>
+</body>
+</html>

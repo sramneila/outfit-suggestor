@@ -1,0 +1,145 @@
+occasion,smell_preference,gender,recommended_fragrance
+casual,floral,female,Marc Jacobs Daisy
+casual,woody,female,Jo Malone Wood Sage & Sea Salt
+casual,citrus,female,Clinique Happy
+casual,sweet,female,Ariana Grande Cloud
+casual,spicy,female,Byredo Gypsy Water
+casual,fresh,female,Clean Reserve Rain
+casual,floral,male,Dior Homme Cologne
+casual,woody,male,Tom Ford Oud Wood
+casual,citrus,male,Acqua di Parma Colonia
+casual,sweet,male,Prada Luna Rossa Black
+casual,spicy,male,Hermès Terre d'Hermès
+casual,fresh,male,Issey Miyake L'Eau d'Issey Pour Homme
+casual,floral,other,Maison Margiela Replica Flower Market
+casual,woody,other,Le Labo Santal 33
+casual,citrus,other,Atelier Cologne Orange Sanguine
+casual,sweet,other,Tom Ford Lost Cherry
+casual,spicy,other,Byredo Bal d'Afrique
+casual,fresh,other,Clean Reserve Skin
+formal,floral,female,Chanel No. 5
+formal,woody,female,Tom Ford Black Orchid
+formal,citrus,female,Hermès Un Jardin Sur Le Nil
+formal,sweet,female,Lancôme La Vie Est Belle
+formal,spicy,female,YSL Black Opium
+formal,fresh,female,Chloé Eau de Parfum
+formal,floral,male,Creed Aventus
+formal,woody,male,Dior Sauvage
+formal,citrus,male,Bleu de Chanel
+formal,sweet,male,Paco Rabanne 1 Million
+formal,spicy,male,Versace Eros
+formal,fresh,male,Giorgio Armani Acqua di Gio
+formal,floral,other,Frederic Malle Portrait of a Lady
+formal,woody,other,Diptyque Tam Dao
+formal,citrus,other,Jo Malone Lime Basil & Mandarin
+formal,sweet,other,Kilian Love Don't Be Shy
+formal,spicy,other,Tom Ford Tobacco Vanille
+formal,fresh,other,Creed Silver Mountain Water
+party,floral,female,Viktor & Rolf Flowerbomb
+party,woody,female,Mugler Alien
+party,citrus,female,Dolce & Gabbana Light Blue
+party,sweet,female,Juicy Couture Viva La Juicy
+party,spicy,female,Carolina Herrera Good Girl
+party,fresh,female,Marc Jacobs Perfect
+party,floral,male,Valentino Uomo Born In Roma
+party,woody,male,Yves Saint Laurent Y
+party,citrus,male,Versace Dylan Blue
+party,sweet,male,Jean Paul Gaultier Le Male
+party,spicy,male,Spicebomb Extreme
+party,fresh,male,Prada L'Homme
+party,floral,other,Gucci Mémoire d'une Odeur
+party,woody,other,Maison Margiela Jazz Club
+party,citrus,other,Escentric Molecules Molecule 01
+party,sweet,other,Xerjoff Lira
+party,spicy,other,Initio Oud for Greatness
+party,fresh,other,Byredo Mojave Ghost
+date,floral,female,Yves Saint Laurent Mon Paris
+date,woody,female,Narciso Rodriguez For Her
+date,citrus,female,Chanel Chance Eau Fraîche
+date,sweet,female,Dior Miss Dior
+date,spicy,female,Tom Ford Noir Pour Femme
+date,fresh,female,Dolce & Gabbana The Only One
+date,floral,male,Chanel Allure Homme Sport
+date,woody,male,Armani Code
+date,citrus,male,Dior Homme Sport
+date,sweet,male,Valentino Uomo
+date,spicy,male,Dolce & Gabbana The One
+date,fresh,male,Prada Luna Rossa Carbon
+date,floral,other,Byredo Blanche
+date,woody,other,Tom Ford Ombré Leather
+date,citrus,other,Maison Francis Kurkdjian Aqua Universalis
+date,sweet,other,Parfums de Marly Delina
+date,spicy,other,Penhaligon's Halfeti
+date,fresh,other,Jo Malone English Pear & Freesia
+beach,floral,female,Estée Lauder Bronze Goddess
+beach,woody,female,Tom Ford Soleil Blanc
+beach,citrus,female,Maison Margiela Beach Walk
+beach,sweet,female,Sol de Janeiro Brazilian Crush
+beach,spicy,female,Nuxe Sun
+beach,fresh,female,Clean Reserve Warm Cotton
+beach,floral,male,Nautica Voyage
+beach,woody,male,Bvlgari Aqva Pour Homme
+beach,citrus,male,Davidoff Cool Water
+beach,sweet,male,Calvin Klein CK One
+beach,spicy,male,Hermès Un Jardin En Méditerranée
+beach,fresh,male,Tommy Bahama Maritime
+beach,floral,other,Bobbi Brown Beach
+beach,woody,other,Replica Beach Walk
+beach,citrus,other,Acqua di Parma Blu Mediterraneo
+beach,sweet,other,Skylar Salt Air
+beach,spicy,other,Aerin Mediterranean Honeysuckle
+beach,fresh,other,Clean Reserve Acqua Neroli
+festival,floral,female,Marc Jacobs Daisy Dream
+festival,woody,female,Byredo Gypsy Water
+festival,citrus,female,Atelier Cologne Pacific Lime
+festival,sweet,female,Ariana Grande Sweet Like Candy
+festival,spicy,female,Kenzo World
+festival,fresh,female,Clean Reserve Rain
+festival,floral,male,Versace Pour Homme
+festival,woody,male,Montblanc Explorer
+festival,citrus,male,Dior Homme Cologne
+festival,sweet,male,Paco Rabanne Invictus
+festival,spicy,male,Azzaro Wanted
+festival,fresh,male,Issey Miyake L'Eau d'Issey Pour Homme
+festival,floral,other,Glossier You
+festival,woody,other,Le Labo Another 13
+festival,citrus,other,Atelier Cologne Orange Sanguine
+festival,sweet,other,Ariana Grande Cloud
+festival,spicy,other,Maison Margiela By The Fireplace
+festival,fresh,other,Clean Reserve Skin
+sport,floral,female,Clinique Happy
+sport,woody,female,Calvin Klein Euphoria
+sport,citrus,female,Dolce & Gabbana Light Blue
+sport,sweet,female,Prada Candy
+sport,spicy,female,Mugler Alien
+sport,fresh,female,Clean Reserve Warm Cotton
+sport,floral,male,Dior Sauvage
+sport,woody,male,Bleu de Chanel
+sport,citrus,male,Acqua di Gio
+sport,sweet,male,Paco Rabanne 1 Million
+sport,spicy,male,Versace Eros
+sport,fresh,male,Davidoff Cool Water
+sport,floral,other,Maison Margiela Replica Lazy Sunday Morning
+sport,woody,other,Le Labo Santal 33
+sport,citrus,other,Jo Malone Lime Basil & Mandarin
+sport,sweet,other,Tom Ford Lost Cherry
+sport,spicy,other,Byredo Bal d'Afrique
+sport,fresh,other,Clean Reserve Skin
+office,floral,female,Chanel Chance
+office,woody,female,Jo Malone Wood Sage & Sea Salt
+office,citrus,female,Hermès Un Jardin Sur Le Nil
+office,sweet,female,Lancôme La Vie Est Belle
+office,spicy,female,YSL Black Opium
+office,fresh,female,Chloé Eau de Parfum
+office,floral,male,Dior Homme
+office,woody,male,Tom Ford Grey Vetiver
+office,citrus,male,Terre d'Hermès
+office,sweet,male,Prada L'Homme
+office,spicy,male,Cartier Déclaration
+office,fresh,male,Acqua di Parma Colonia Essenza
+office,floral,other,Byredo Blanche
+office,woody,other,Diptyque Tam Dao
+office,citrus,other,Jo Malone Lime Basil & Mandarin
+office,sweet,other,Kilian Love Don't Be Shy
+office,spicy,other,Tom Ford Tobacco Vanille
+office,fresh,other,Creed Silver Mountain Water

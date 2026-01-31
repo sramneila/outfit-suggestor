@@ -1,0 +1,434 @@
+{% extends "layout.html" %}
+
+{% block title %}Your Profile - Fashionsta{% endblock %}
+
+{% block content %}
+<!-- Profile Header -->
+<div class="profile-header bg-gradient-to-r from-pink-500 to-orange-500 shadow">
+    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center">
+            <div class="mr-6">
+                {% if user.profile_picture %}
+                    <img src="{{ url_for('static', filename='uploads/' + user.profile_picture) }}" alt="Profile Picture" class="profile-picture h-24 w-24 rounded-full object-cover">
+                {% else %}
+                    <div class="profile-picture h-24 w-24 rounded-full bg-white flex items-center justify-center">
+                        <svg class="h-16 w-16 text-pink-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                {% endif %}
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-white">{{ user.full_name or user.username }}</h1>
+                <p class="text-pink-100">Member since {{ user.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- Profile Tabs -->
+    <div class="border-b border-gray-200 mb-6">
+        <nav class="-mb-px flex space-x-8">
+            <button id="profileInfoTab" class="tab-active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                Profile Information
+            </button>
+            <button id="recommendationsTab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                Your Recommendations
+            </button>
+            <button id="analysisHistoryTab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                Frontend Results History
+            </button>
+        </nav>
+    </div>
+
+    <!-- Profile Information Section -->
+    <div id="profileInfoSection">
+        <div class="md:grid md:grid-cols-3 md:gap-6">
+            <div class="md:col-span-1">
+                <div class="px-4 sm:px-0">
+                    <h3 class="text-lg font-medium leading-6 text-gray-900">Personal Information</h3>
+                    <p class="mt-1 text-sm text-gray-600">
+                        Update your personal information and preferences to get more accurate recommendations.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-5 md:mt-0 md:col-span-2">
+                <form method="POST" action="{{ url_for('profile') }}" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="shadow sm:rounded-md sm:overflow-hidden">
+                        <div class="px-4 py-5 bg-white space-y-6 sm:p-6">
+                            <div>
+                                <label for="full_name" class="block text-sm font-medium text-gray-700">
+                                    Full Name
+                                </label>
+                                <div class="mt-1">
+                                    {{ form.full_name(class="shadow-sm focus:ring-pink-500 focus:border-pink-500 block w-full sm:text-sm border-gray-300 rounded-md") }}
+                                </div>
+                                {% if form.full_name.errors %}
+                                    <p class="mt-2 text-sm text-red-600">
+                                        {% for error in form.full_name.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="profile_picture" class="block text-sm font-medium text-gray-700">
+                                    Profile Picture
+                                </label>
+                                <div class="mt-1 flex items-center">
+                                    <span class="inline-block h-12 w-12 rounded-full overflow-hidden bg-gray-100">
+                                        {% if user.profile_picture %}
+                                            <img src="{{ url_for('static', filename='uploads/' + user.profile_picture) }}" alt="Current Profile Picture" class="h-12 w-12 object-cover">
+                                        {% else %}
+                                            <svg class="h-full w-full text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                                            </svg>
+                                        {% endif %}
+                                    </span>
+                                    <div class="ml-5">
+                                        {{ form.profile_picture(class="bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500") }}
+                                    </div>
+                                </div>
+                                {% if form.profile_picture.errors %}
+                                    <p class="mt-2 text-sm text-red-600">
+                                        {% for error in form.profile_picture.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="preferred_style" class="block text-sm font-medium text-gray-700">
+                                    Preferred Style
+                                </label>
+                                <div class="mt-1">
+                                    {{ form.preferred_style(class="shadow-sm focus:ring-pink-500 focus:border-pink-500 block w-full sm:text-sm border-gray-300 rounded-md") }}
+                                </div>
+                                <p class="mt-1 text-xs text-gray-500">Hold Ctrl/Cmd to select multiple styles</p>
+                                {% if form.preferred_style.errors %}
+                                    <p class="mt-2 text-sm text-red-600">
+                                        {% for error in form.preferred_style.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="favorite_colors" class="block text-sm font-medium text-gray-700">
+                                    Favorite Colors
+                                </label>
+                                <div class="mt-1">
+                                    {{ form.favorite_colors(class="shadow-sm focus:ring-pink-500 focus:border-pink-500 block w-full sm:text-sm border-gray-300 rounded-md", placeholder="e.g. Blue, Pink, Black") }}
+                                </div>
+                                <p class="mt-1 text-xs text-gray-500">Separate colors with commas</p>
+                                {% if form.favorite_colors.errors %}
+                                    <p class="mt-2 text-sm text-red-600">
+                                        {% for error in form.favorite_colors.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="preferred_occasions" class="block text-sm font-medium text-gray-700">
+                                    Preferred Occasions
+                                </label>
+                                <div class="mt-1">
+                                    {{ form.preferred_occasions(class="shadow-sm focus:ring-pink-500 focus:border-pink-500 block w-full sm:text-sm border-gray-300 rounded-md") }}
+                                </div>
+                                <p class="mt-1 text-xs text-gray-500">Hold Ctrl/Cmd to select multiple occasions</p>
+                                {% if form.preferred_occasions.errors %}
+                                    <p class="mt-2 text-sm text-red-600">
+                                        {% for error in form.preferred_occasions.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                            {{ form.submit(class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500") }}
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Section -->
+    <div id="recommendationsSection" class="hidden">
+        <div class="md:grid md:grid-cols-3 md:gap-6">
+            <div class="md:col-span-1">
+                <div class="px-4 sm:px-0">
+                    <h3 class="text-lg font-medium leading-6 text-gray-900">Your Recommendations</h3>
+                    <p class="mt-1 text-sm text-gray-600">
+                        View your saved outfit and accessory recommendations.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-5 md:mt-0 md:col-span-2">
+                <div class="shadow sm:rounded-md sm:overflow-hidden">
+                    <div class="bg-white px-4 py-5 space-y-6 sm:p-6">
+                        {% if recommendations %}
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                {% for rec in recommendations %}
+                                    <div class="bg-white rounded-lg shadow-md overflow-hidden recommendation-card">
+                                        <div class="p-4">
+                                            {% if rec.outfit_link %}
+                                                <h4 class="text-lg font-medium text-gray-900 mb-2">Outfit Recommendation</h4>
+                                                <p class="text-sm text-gray-600 mb-2">
+                                                    {% if rec.occasion %}For {{ rec.occasion }} occasion{% endif %}
+                                                </p>
+                                                <div class="flex justify-between items-center mb-2">
+                                                    <span class="text-sm text-gray-500">Confidence:</span>
+                                                    <div class="flex items-center">
+                                                        <div class="w-24 bg-gray-200 rounded-full h-2.5">
+                                                            <div class="bg-pink-600 h-2.5 rounded-full" style="width: {{ rec.confidence_score * 100 }}%"></div>
+                                                        </div>
+                                                        <span class="ml-2 text-sm font-medium text-gray-700">{{ (rec.confidence_score * 100)|int }}%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-3 flex justify-between">
+                                                    <a href="{{ rec.outfit_link }}" target="_blank" class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                                                        View Outfit
+                                                    </a>
+                                                    <button class="delete-recommendation-btn inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50" data-id="{{ rec.id }}">
+                                                        Remove
+                                                    </button>
+                                                </div>
+                                            {% elif rec.accessory_link %}
+                                                <h4 class="text-lg font-medium text-gray-900 mb-2">{{ rec.accessory_type|capitalize }}</h4>
+                                                <p class="text-sm text-gray-600 mb-2">Accessory recommendation</p>
+                                                <div class="mt-3 flex justify-between">
+                                                    <a href="{{ rec.accessory_link }}" target="_blank" class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                                                        View Accessory
+                                                    </a>
+                                                    <button class="delete-recommendation-btn inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50" data-id="{{ rec.id }}">
+                                                        Remove
+                                                    </button>
+                                                </div>
+                                            {% elif rec.fragrance %}
+                                                <h4 class="text-lg font-medium text-gray-900 mb-2">{{ rec.fragrance }}</h4>
+                                                <p class="text-sm text-gray-600 mb-2">
+                                                    {% if rec.occasion %}Perfect for {{ rec.occasion }}{% endif %}
+                                                </p>
+                                                <p class="text-sm text-gray-600 mb-2">
+                                                    {% if rec.scent %}Scent: {{ rec.scent }}{% endif %}
+                                                </p>
+                                                <div class="mt-3 flex justify-end">
+                                                    <button class="delete-recommendation-btn inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50" data-id="{{ rec.id }}">
+                                                        Remove
+                                                    </button>
+                                                </div>
+                                            {% endif %}
+                                            <p class="text-xs text-gray-500 mt-2">
+                                                Saved on {{ rec.created_at.strftime('%B %d, %Y') }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-6">
+                                <i data-feather="shopping-bag" class="mx-auto h-12 w-12 text-gray-400"></i>
+                                <h3 class="mt-2 text-sm font-medium text-gray-900">No saved recommendations</h3>
+                                <p class="mt-1 text-sm text-gray-500">
+                                    Use the outfit analyzer to get personalized recommendations and save them here.
+                                </p>
+                                <div class="mt-6">
+                                    <a href="{{ url_for('index') }}#analyzer" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                                        Try Outfit Analyzer
+                                    </a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis History Section -->
+    <div id="analysisHistorySection" class="hidden">
+        <div class="md:grid md:grid-cols-3 md:gap-6">
+            <div class="md:col-span-1">
+                <div class="px-4 sm:px-0">
+                    <h3 class="text-lg font-medium leading-6 text-gray-900">Frontend Results History</h3>
+                    <p class="mt-1 text-sm text-gray-600">
+                        View your previous frontend results from backend analysis.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-5 md:mt-0 md:col-span-2">
+                <div class="shadow sm:rounded-md sm:overflow-hidden">
+                    <div class="bg-white px-4 py-5 space-y-6 sm:p-6">
+                        {% if analysis_results %}
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                {% for result in analysis_results %}
+                                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                                        <div class="p-4">
+                                            <div class="flex justify-center mb-4">
+                                                <img src="{{ url_for('static', filename='uploads/' + result.image_path) }}" alt="Analysis Image" class="h-32 object-cover rounded-md">
+                                            </div>
+                                            <div class="space-y-2">
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-500">Gender:</span>
+                                                    <span class="font-medium text-gray-900">{{ result.gender|capitalize }}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-500">Face Shape:</span>
+                                                    <span class="font-medium text-gray-900">{{ result.face_shape|capitalize }}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-500">Skin Tone:</span>
+                                                    <span class="font-medium text-gray-900">{{ result.skin_tone|capitalize }}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-500">Date:</span>
+                                                    <span class="font-medium text-gray-900">{{ result.created_at.strftime('%B %d, %Y') }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-4">
+                                                <a href="{{ url_for('index') }}#analyzer" class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                                                    Get New Recommendations
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-6">
+                                <i data-feather="camera" class="mx-auto h-12 w-12 text-gray-400"></i>
+                                <h3 class="mt-2 text-sm font-medium text-gray-900">No analysis history</h3>
+                                <p class="mt-1 text-sm text-gray-500">
+                                    Upload a photo to get your first analysis.
+                                </p>
+                                <div class="mt-6">
+                                    <a href="{{ url_for('index') }}#analyzer" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                                        Try Outfit Analyzer
+                                    </a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tab switching
+        const profileInfoTab = document.getElementById('profileInfoTab');
+        const recommendationsTab = document.getElementById('recommendationsTab');
+        const analysisHistoryTab = document.getElementById('analysisHistoryTab');
+        
+        const profileInfoSection = document.getElementById('profileInfoSection');
+        const recommendationsSection = document.getElementById('recommendationsSection');
+        const analysisHistorySection = document.getElementById('analysisHistorySection');
+        
+        if (profileInfoTab && recommendationsTab && analysisHistoryTab) {
+            profileInfoTab.addEventListener('click', () => {
+                setActiveTab(profileInfoTab, profileInfoSection);
+                recommendationsTab.classList.remove('tab-active', 'border-pink-500', 'text-pink-600');
+                recommendationsTab.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                analysisHistoryTab.classList.remove('tab-active', 'border-pink-500', 'text-pink-600');
+                analysisHistoryTab.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                
+                recommendationsSection.classList.add('hidden');
+                analysisHistorySection.classList.add('hidden');
+            });
+            
+            recommendationsTab.addEventListener('click', () => {
+                setActiveTab(recommendationsTab, recommendationsSection);
+                profileInfoTab.classList.remove('tab-active', 'border-pink-500', 'text-pink-600');
+                profileInfoTab.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                analysisHistoryTab.classList.remove('tab-active', 'border-pink-500', 'text-pink-600');
+                analysisHistoryTab.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                
+                profileInfoSection.classList.add('hidden');
+                analysisHistorySection.classList.add('hidden');
+            });
+            
+            analysisHistoryTab.addEventListener('click', () => {
+                setActiveTab(analysisHistoryTab, analysisHistorySection);
+                profileInfoTab.classList.remove('tab-active', 'border-pink-500', 'text-pink-600');
+                profileInfoTab.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                recommendationsTab.classList.remove('tab-active', 'border-pink-500', 'text-pink-600');
+                recommendationsTab.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                
+                profileInfoSection.classList.add('hidden');
+                recommendationsSection.classList.add('hidden');
+            });
+        }
+        
+        // Delete recommendation functionality
+        document.querySelectorAll('.delete-recommendation-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const recommendationId = this.dataset.id;
+                if (confirm('Are you sure you want to remove this recommendation?')) {
+                    deleteRecommendation(recommendationId, this.closest('.recommendation-card'));
+                }
+            });
+        });
+    });
+    
+    function setActiveTab(tab, section) {
+        tab.classList.add('tab-active', 'border-pink-500', 'text-pink-600');
+        tab.classList.remove('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+        section.classList.remove('hidden');
+    }
+    
+    function deleteRecommendation(id, cardElement) {
+        fetch(`/delete_recommendation/${id}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                cardElement.remove();
+                showFlashMessage('Recommendation removed successfully!', 'success');
+                
+                // Check if there are no more recommendations
+                const recommendationsContainer = document.querySelector('#recommendationsSection .grid');
+                if (recommendationsContainer && recommendationsContainer.children.length === 0) {
+                    recommendationsContainer.innerHTML = `
+                        <div class="text-center py-6 col-span-2">
+                            <i data-feather="shopping-bag" class="mx-auto h-12 w-12 text-gray-400"></i>
+                            <h3 class="mt-2 text-sm font-medium text-gray-900">No saved recommendations</h3>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Use the outfit analyzer to get personalized recommendations and save them here.
+                            </p>
+                            <div class="mt-6">
+                                <a href="{{ url_for('index') }}#analyzer" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                                    Try Outfit Analyzer
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    feather.replace();
+                }
+            } else {
+                showFlashMessage(data.error || 'Failed to remove recommendation.', 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showFlashMessage('An error occurred. Please try again.', 'error');
+        });
+    }
+</script>
+{% endblock %}

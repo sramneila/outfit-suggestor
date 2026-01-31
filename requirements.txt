@@ -1,0 +1,14 @@
+Flask
+Flask-Login
+Flask-WTF
+Flask-SQLAlchemy
+Werkzeug
+pandas
+deepface
+mediapipe
+insightface
+wtforms
+numpy
+opencv-python
+matplotlib
+scikit-image

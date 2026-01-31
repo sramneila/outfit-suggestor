@@ -1,0 +1,446 @@
+{% extends "layout.html" %}
+
+{% block title %}Fashionsta - Your Personal Style Assistant{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="relative overflow-hidden bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:pb-28 xl:pb-32">
+            <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+                <div class="sm:text-center lg:text-left">
+                    <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                        <span class="block">Your Personal</span>
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-500">Style Assistant</span>
+                    </h1>
+                    <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                        Discover outfits that perfectly match your complexion, face shape, and personal style. Powered by AI to give you personalized fashion recommendations.
+                    </p>
+                    <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                        <div class="rounded-md shadow">
+                            <a href="#analyzer" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90 md:py-4 md:text-lg md:px-10">
+                                Try Outfit Analyzer
+                            </a>
+                        </div>
+                        <div class="mt-3 sm:mt-0 sm:ml-3">
+                            <a href="#trends" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-pink-600 bg-pink-100 hover:bg-pink-200 md:py-4 md:text-lg md:px-10">
+                                View Trends
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+        <svg class="h-full w-full object-cover" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:0.3" />
+                    <stop offset="100%" style="stop-color:#ff8e53;stop-opacity:0.3" />
+                </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grad1)" />
+            <circle cx="400" cy="400" r="200" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="10,10" />
+            <path d="M400,200 C500,250 600,350 400,600 C200,350 300,250 400,200 Z" fill="none" stroke="#ff8e53" stroke-width="3" />
+            <circle cx="400" cy="300" r="20" fill="#ff6b6b" />
+            <circle cx="350" cy="350" r="15" fill="#ff8e53" />
+            <circle cx="450" cy="350" r="15" fill="#ff8e53" />
+            <path d="M350,400 Q400,450 450,400" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" />
+        </svg>
+    </div>
+</section>
+
+<!-- Outfit Analyzer Section -->
+<section id="analyzer" class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                Outfit Analyzer
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                Upload your photo or use your webcam to get personalized outfit recommendations
+            </p>
+        </div>
+
+        <div class="mt-10 bg-white rounded-lg shadow-lg p-6 max-w-3xl mx-auto">
+            <!-- Input Method Tabs -->
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-8">
+                    <button id="uploadTab" class="tab-active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                        Upload Photo
+                    </button>
+                    <button id="webcamTab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Use Webcam
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Upload Photo Section -->
+            <div id="uploadSection" class="mt-6">
+                <div class="space-y-6">
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center" id="dropzone">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Drag and drop an image here, or click to select a file
+                        </p>
+                        <input id="fileInput" type="file" class="hidden" accept="image/*">
+                        <button type="button" id="selectFileBtn" class="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-pink-600 hover:bg-pink-700 focus:outline-none">
+                            Select Image
+                        </button>
+                    </div>
+
+                    <div id="imagePreview" class="hidden">
+                        <div class="flex justify-center">
+                            <img id="preview" class="max-h-64 rounded-lg" src="" alt="Preview">
+                        </div>
+                        <div class="mt-4 flex justify-center">
+                            <button type="button" id="analyzeImageBtn" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90 focus:outline-none">
+                                Analyze Now
+                            </button>
+                            <button type="button" id="cancelImageBtn" class="ml-3 inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Webcam Section -->
+            <div id="webcamSection" class="mt-6 hidden">
+                <div class="space-y-6">
+                    <div class="webcam-container">
+                        <video id="webcam" autoplay playsinline class="rounded-lg mx-auto max-h-64 hidden"></video>
+                        <canvas id="canvas" class="rounded-lg mx-auto max-h-64 hidden"></canvas>
+                        <div class="webcam-overlay">
+                            <div class="face-guide"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center space-x-4">
+                        <button type="button" id="startWebcamBtn" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-pink-600 hover:bg-pink-700 focus:outline-none">
+                            Start Camera
+                        </button>
+                        <button type="button" id="captureBtn" class="hidden inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90 focus:outline-none">
+                            Capture Photo
+                        </button>
+                        <button type="button" id="retakeBtn" class="hidden inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none">
+                            Retake
+                        </button>
+                        <button type="button" id="analyzeWebcamBtn" class="hidden inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90 focus:outline-none">
+                            Analyze Photo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Options -->
+            <div id="optionsSection" class="mt-6 hidden">
+                <div class="space-y-6">
+                    <h3 class="text-lg font-medium text-gray-900">Additional Options</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="occasionSelect" class="block text-sm font-medium text-gray-700">Occasion</label>
+                            <select id="occasionSelect" name="occasion" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-pink-500 focus:border-pink-500 rounded-md">
+                                <option value="">Select Occasion</option>
+                                <option value="casual">Casual</option>
+                                <option value="formal">Formal</option>
+                                <option value="party">Party</option>
+                                <option value="beach">Beach</option>
+                                <option value="sport">Sport/Active</option>
+                                <option value="festival">Festival</option>
+                                <option value="date">Date</option>
+                                <option value="office">Office/Work</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="scentSelect" class="block text-sm font-medium text-gray-700">Scent Preference</label>
+                            <select id="scentSelect" name="scent" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-pink-500 focus:border-pink-500 rounded-md">
+                                <option value="">Select Scent</option>
+                                <option value="citrus">Citrus</option>
+                                <option value="floral">Floral</option>
+                                <option value="woody">Woody</option>
+                                <option value="oriental">Oriental</option>
+                                <option value="fresh">Fresh</option>
+                                <option value="sweet">Sweet</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="hidden mt-6">
+                <div class="flex flex-col items-center justify-center">
+                    <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
+                    <h2 class="text-center text-gray-600 text-xl font-semibold">Analyzing...</h2>
+                    <p class="w-full text-center text-gray-500">This may take a few moments</p>
+                </div>
+            </div>
+
+            <!-- Frontend Results Section -->
+            <div id="resultsSection" class="hidden mt-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-4 rounded-lg result-item">
+                        <h3 class="text-lg font-medium text-gray-900">Frontend Results</h3>
+                        <div class="mt-4 flex items-center justify-center">
+                            <div id="faceShapeIcon" class="face-shape-icon"></div>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Gender:</span>
+                                <span id="genderResult" class="font-medium text-gray-900"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Face Shape:</span>
+                                <span id="faceShapeResult" class="font-medium text-gray-900"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Skin Tone:</span>
+                                <span id="skinToneResult" class="font-medium text-gray-900"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg result-item">
+                        <h3 class="text-lg font-medium text-gray-900">Color Palette</h3>
+                        <div class="mt-4">
+                            <div id="colorPalette" class="flex flex-col"></div>
+                        </div>
+                        <div class="mt-4">
+                            <p id="paletteDescription" class="text-gray-700 text-center"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outfit Recommendations -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Outfit Recommendations</h3>
+                    <div id="outfitRecommendations" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- Accessories Recommendations -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Accessory Recommendations</h3>
+                    <div id="accessoryRecommendations" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- Fragrance Recommendations -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Fragrance Recommendations</h3>
+                    <div id="fragranceRecommendations" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 text-center space-x-4">
+                    <a id="shopNowLink" href="#" target="_blank" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                        <i data-feather="shopping-bag" class="mr-2 h-5 w-5"></i>
+                        Shop This Look
+                    </a>
+                    <button id="tryAnotherBtn" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gradient-to-r from-pink-500 to-orange-500 hover:opacity-90">
+                        <i data-feather="refresh-cw" class="mr-2 h-5 w-5"></i>
+                        Try Another Photo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trending Styles Section -->
+<section id="trends" class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                Trending Styles
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                Discover the latest fashion trends that are making waves
+            </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Trend Card 1 -->
+            <div class="flex flex-col rounded-lg shadow-lg overflow-hidden">
+                <div class="flex-shrink-0">
+                    <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1525383666937-f1090096ca3a" alt="Minimalist Fashion">
+                </div>
+                <div class="flex-1 bg-white p-6 flex flex-col justify-between">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-pink-600">Trend</p>
+                        <a href="#" class="block mt-2">
+                            <p class="text-xl font-semibold text-gray-900">Minimalist Elegance</p>
+                            <p class="mt-3 text-base text-gray-500">Clean lines, neutral colors, and simple silhouettes that stand the test of time.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trend Card 2 -->
+            <div class="flex flex-col rounded-lg shadow-lg overflow-hidden">
+                <div class="flex-shrink-0">
+                    <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1523194258983-4ef0203f0c47" alt="Sustainable Fashion">
+                </div>
+                <div class="flex-1 bg-white p-6 flex flex-col justify-between">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-pink-600">Trend</p>
+                        <a href="#" class="block mt-2">
+                            <p class="text-xl font-semibold text-gray-900">Sustainable Style</p>
+                            <p class="mt-3 text-base text-gray-500">Eco-friendly materials and ethical manufacturing for a more conscious wardrobe.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trend Card 3 -->
+            <div class="flex flex-col rounded-lg shadow-lg overflow-hidden">
+                <div class="flex-shrink-0">
+                    <img class="h-48 w-full object-cover" src="https://images.unsplash.com/3/www.madebyvadim.com.jpg" alt="Bold Colors">
+                </div>
+                <div class="flex-1 bg-white p-6 flex flex-col justify-between">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-pink-600">Trend</p>
+                        <a href="#" class="block mt-2">
+                            <p class="text-xl font-semibold text-gray-900">Statement Hues</p>
+                            <p class="mt-3 text-base text-gray-500">Vibrant colors and bold patterns that express your personality and stand out.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Face Shape Guide Section -->
+<section id="faceShapeGuide" class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                Face Shape Guide
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                Understanding your face shape helps find styles that complement your features
+            </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Oval Face -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80" alt="Oval Face Shape">
+                <div class="p-6">
+                    <h3 class="text-lg font-medium text-gray-900">Oval</h3>
+                    <p class="mt-2 text-sm text-gray-500">A well-balanced shape with forehead slightly wider than the chin and gentle curves. Suits most styles.</p>
+                </div>
+            </div>
+            
+            <!-- Round Face -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1468218457742-ee484fe2fe4c" alt="Round Face Shape">
+                <div class="p-6">
+                    <h3 class="text-lg font-medium text-gray-900">Round</h3>
+                    <p class="mt-2 text-sm text-gray-500">Equal width and length with soft angles and fuller cheeks. Benefits from angular frames and accessories.</p>
+                </div>
+            </div>
+            
+            <!-- Square Face -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1460904577954-8fadb262612c" alt="Square Face Shape">
+                <div class="p-6">
+                    <h3 class="text-lg font-medium text-gray-900">Square</h3>
+                    <p class="mt-2 text-sm text-gray-500">Strong jawline and forehead of similar width with minimal curves. Softening styles work well.</p>
+                </div>
+            </div>
+            
+            <!-- Heart Face -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1471864167314-e5f7e37e404c" alt="Heart Face Shape">
+                <div class="p-6">
+                    <h3 class="text-lg font-medium text-gray-900">Heart</h3>
+                    <p class="mt-2 text-sm text-gray-500">Wider forehead and cheekbones with a narrow chin. Styles that add width to the lower face balance well.</p>
+                </div>
+            </div>
+            
+            <!-- Diamond Face -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1506863530036-1efeddceb993" alt="Diamond Face Shape">
+                <div class="p-6">
+                    <h3 class="text-lg font-medium text-gray-900">Diamond</h3>
+                    <p class="mt-2 text-sm text-gray-500">Narrow forehead and jawline with wider cheekbones. Styles that soften angular features work best.</p>
+                </div>
+            </div>
+            
+            <!-- Rectangle Face -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1458696352784-ffe1f47c2edc" alt="Rectangle Face Shape">
+                <div class="p-6">
+                    <h3 class="text-lg font-medium text-gray-900">Rectangle</h3>
+                    <p class="mt-2 text-sm text-gray-500">Long face with similar width at forehead and jawline. Styles that create width and break up length are ideal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                What Our Users Say
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                Real experiences from fashion enthusiasts like you
+            </p>
+        </div>
+
+        <div class="mt-10 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://images.unsplash.com/photo-1508162245510-bf2772371e86" alt="User">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold">Sarah J.</h4>
+                            <div class="flex items-center">
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Fashionsta completely transformed my wardrobe! The AI matched my face shape and skin tone perfectly, and now I receive compliments on my outfits daily."</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://images.unsplash.com/photo-1516575150278-77136aed6920" alt="User">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-semibold">Michael T.</h4>
+                            <div class="flex items-center">
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                                <i data-feather="star" class="h-4 w-4 text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"As someone who has always struggled with fashion choices, this app is a game-changer. The fragrance suggestions were an unexpected bonus that I absolutely love!"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/webcam.js') }}"></script>
+<script src="{{ url_for('static', filename='js/outfit_analyzer_updated.js') }}"></script>
+{% endblock %}

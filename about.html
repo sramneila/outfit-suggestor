@@ -1,0 +1,114 @@
+{% extends "layout.html" %}
+
+{% block title %}About Fashionsta{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow">
+    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold text-gray-900">About Us</h1>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <!-- Our Mission -->
+    <div class="text-center mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Our Mission</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+            We're on a mission to make fashion accessible and personalized for everyone, using cutting-edge AI technology to provide style recommendations that truly reflect your unique features and preferences.
+        </p>
+    </div>
+
+    <!-- How It Works -->
+    <div class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">How Fashionsta Works</h2>
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="w-12 h-12 rounded-md bg-gradient-to-r from-pink-500 to-orange-500 text-white flex items-center justify-center mb-4">
+                    <i data-feather="camera" class="h-6 w-6"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Analyze</h3>
+                <p class="text-gray-500">
+                    Upload your photo or use your webcam, and our AI will analyze your facial features, including face shape, skin tone, and more.
+                </p>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="w-12 h-12 rounded-md bg-gradient-to-r from-pink-500 to-orange-500 text-white flex items-center justify-center mb-4">
+                    <i data-feather="zap" class="h-6 w-6"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Personalize</h3>
+                <p class="text-gray-500">
+                    Based on your analysis and preferences, our algorithms create personalized style recommendations just for you.
+                </p>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="w-12 h-12 rounded-md bg-gradient-to-r from-pink-500 to-orange-500 text-white flex items-center justify-center mb-4">
+                    <i data-feather="shopping-bag" class="h-6 w-6"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Shop</h3>
+                <p class="text-gray-500">
+                    Discover outfits, accessories, and fragrances that match your features, with direct links to shop your perfect look.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Tech -->
+    <div class="mb-16">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Our Technology</h2>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+            <p class="text-gray-600 mb-4">
+                Fashionsta combines advanced AI technologies to bring you accurate and helpful style recommendations:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                <li>
+                    <span class="font-semibold">DeepFace:</span> For facial analysis including gender detection and skin tone analysis
+                </li>
+                <li>
+                    <span class="font-semibold">MediaPipe:</span> For precise face shape detection and feature mapping
+                </li>
+                <li>
+                    <span class="font-semibold">InsightFace:</span> For additional facial processing and refined feature recognition
+                </li>
+                <li>
+                    <span class="font-semibold">Recommendation Engine:</span> Our custom-built algorithm that matches your features with the perfect styles
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Our Team -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Meet Our Team</h2>
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+            <div class="text-center">
+                <img class="w-32 h-32 mx-auto rounded-full object-cover" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" alt="Team Member">
+                <div class="mt-4">
+                    <h3 class="text-lg font-medium text-gray-900">Alex Johnson</h3>
+                    <p class="text-sm text-gray-500">Founder & CEO</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <img class="w-32 h-32 mx-auto rounded-full object-cover" src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6" alt="Team Member">
+                <div class="mt-4">
+                    <h3 class="text-lg font-medium text-gray-900">Sarah Chen</h3>
+                    <p class="text-sm text-gray-500">Lead AI Engineer</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <img class="w-32 h-32 mx-auto rounded-full object-cover" src="https://images.unsplash.com/photo-1516220362602-dba5272034e7" alt="Team Member">
+                <div class="mt-4">
+                    <h3 class="text-lg font-medium text-gray-900">Maya Patel</h3>
+                    <p class="text-sm text-gray-500">Fashion Consultant</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <img class="w-32 h-32 mx-auto rounded-full object-cover" src="https://images.unsplash.com/photo-1516575150278-77136aed6920" alt="Team Member">
+                <div class="mt-4">
+                    <h3 class="text-lg font-medium text-gray-900">James Wilson</h3>
+                    <p class="text-sm text-gray-500">UX/UI Designer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+gender,skin_tone,description
+male,fair,Pale or light complexion with cool undertones
+male,medium,Neutral beige or light brown complexion
+male,olive,Tan or olive complexion with greenish undertone
+male,dark,Deep brown or ebony skin tone
+male,neutral,"Balanced undertone, neither too warm nor cool"
+female,fair,Porcelain or light ivory complexion
+female,medium,"Peach, honey, or light tan complexion"
+female,olive,Tanned skin with a subtle green hue
+female,dark,Deep chocolate or rich espresso skin tone
+female,neutral,Balanced skin tone with flexible undertones
+other,fair,Light-toned skin with pink or peach undertones
+other,medium,Soft beige to golden caramel skin tone
+other,olive,Golden brown with greenish hue
+other,dark,Rich deep brown with warm undertones
+other,neutral,Adaptable undertone suitable for all palettes
